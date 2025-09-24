@@ -1,0 +1,227 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Hello FurnitureController!{% endblock %}
+
+{% block body %}
+<style>
+
+body {
+  display: flex;
+  flex-direction: column; /* stack sections vertically */
+  margin: 0;
+  padding: 0;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #fdfdfd;
+  color: #2C3E50;
+}
+
+.navbar {
+  display: grid;
+  grid-template-columns: 180px 1fr 220px;
+  align-items: center;
+  padding: 15px 40px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo-img {
+  width: 140px;
+  height: auto;
+}
+
+.menu {
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+}
+
+.menu a {
+  text-decoration: none;
+  color: #2C3E50;
+  font-weight: 500;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.menu a:hover {
+  color: #E64C3C;
+  transform: translateY(-2px);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.nav-actions input {
+  padding: 6px 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.nav-actions button {
+  padding: 6px 12px;
+  background: #E64C3C;
+  color: #fff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s, transform 0.3s;
+}
+
+.nav-actions button:hover {
+  background: #F4C542;
+  transform: scale(1.05);
+}
+
+/* Page Header */
+.page-header {
+  text-align: center;
+  padding: 40px;
+  background: #fff5f4;
+}
+
+.page-header h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+  color: #E64C3C;
+}
+
+.page-header p {
+  font-size: 18px;
+  color: #555;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 25px;
+  padding: 50px 40px;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+  overflow: hidden;
+  transition: transform 0.3s, box-shadow 0.3s;
+  text-align: center;
+  padding-bottom: 20px;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-card h3 {
+  margin: 15px 0 10px;
+  font-size: 20px;
+  color: #2C3E50;
+}
+
+.product-card p {
+  font-size: 14px;
+  color: #666;
+  padding: 0 15px;
+  margin-bottom: 10px;
+}
+
+.price {
+  font-size: 18px;
+  font-weight: bold;
+  color: #E64C3C;
+}
+
+/* Footer */
+.footer {
+  padding: 20px;
+  text-align: center;
+  background: #f3f3f3;
+  color: #666;
+  margin-top: 40px;
+}
+
+</style>
+
+<header class="navbar">
+  <div class="logo">
+    <img src="images/CartlifyLogo.png" alt="Cartlify" class="logo-img">
+  </div>
+  <nav class="menu">
+    <a href="index.html">Home</a>
+    <a href="shop.html">Shop</a>
+    <a href="deals.html">Deals</a>
+    <a href="categories.html">Categories</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+  <div class="nav-actions">
+    <input type="text" placeholder="Search products...">
+    <button>Cart</button>
+  </div>
+</header>
+
+<!-- Page Title -->
+<section class="page-header">
+  <h1>Home & Furniture</h1>
+  <p>Upgrade your space with elegant, modern, and cozy furniture for every corner of your home.</p>
+</section>
+
+<!-- Product List (grid) -->
+<section class="products">
+  {% set products = [
+    {'img': 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800', 'title': 'Modern Sofa', 'desc': 'Comfortable 3-seater sofa with a minimalist design and premium fabric.', 'price': '$499'},
+    {'img': 'https://images.unsplash.com/photo-1554995207-c18c203602cb?w=800', 'title': 'Wooden Dining Table', 'desc': 'Solid oak dining table, perfect for family gatherings and dinner parties.', 'price': '$699'},
+    {'img': 'https://images.unsplash.com/photo-1715100749228-ae2033bc3ac2?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', 'title': 'Queen Bed Frame', 'desc': 'Stylish queen-size bed frame with strong wooden support and sleek finish.', 'price': '$899'},
+    {'img': 'https://plus.unsplash.com/premium_photo-1674574585307-d24795c9d5b2?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8Y296eSUyMGFybSUyMGNoYWlyfGVufDB8fDB8fHww', 'title': 'Cozy Armchair', 'desc': 'Soft, relaxing armchair perfect for reading nooks and living rooms.', 'price': '$249'},
+    {'img': 'https://images.unsplash.com/photo-1593430980369-68efc5a5eb34?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Ym9va3NoZWxmfGVufDB8fDB8fHww', 'title': 'Bookshelf', 'desc': 'Elegant wooden bookshelf with 5 tiers for books and decor items.', 'price': '$199'},
+    {'img': 'https://media.istockphoto.com/id/614716660/photo/coffee-table-with-top-made-of-different-kinds-of-wood.webp?a=1&b=1&s=612x612&w=0&k=20&c=f4gGazuqQqP2IwKo21RzTsmiGMbLYVyi854c2XRYTnk=', 'title': 'Coffee Table', 'desc': 'Minimalist wooden coffee table with glass top.', 'price': '$159'},
+    {'img': 'https://media.istockphoto.com/id/594916010/photo/armchair-isolated.webp?a=1&b=1&s=612x612&w=0&k=20&c=0PdXafPiylcBWV5xeGg9UHbTNC6dQw4I-vu2BJk2FCA=', 'title': 'Recliner Chair', 'desc': 'Luxurious recliner chair with soft leather and premium comfort.', 'price': '$499'},
+    {'img': 'https://plus.unsplash.com/premium_photo-1670076515866-73822a3d610d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', 'title': 'Wardrobe', 'desc': 'Spacious modern wardrobe with sliding doors.', 'price': '$799'},
+    {'img': 'https://plus.unsplash.com/premium_photo-1664297827889-5cc99441cada?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8OXx8c3R1ZHklMjBkZXNrfGVufDB8fDB8fHww', 'title': 'Study Desk', 'desc': 'Ergonomic desk ideal for work and study spaces.', 'price': '$299'},
+    {'img': 'https://plus.unsplash.com/premium_photo-1676823570572-966ea4c0e333?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8YmVzaWRlJTIwdGFibGV8ZW58MHx8MHx8fDA%3D', 'title': 'Bedside Table', 'desc': 'Compact bedside table with storage drawer.', 'price': '$120'},
+    {'img': 'https://images.unsplash.com/photo-1699852676054-a55370ac4c7a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8a2l0Y2hlbiUyMGlzbGFuZHxlbnwwfHwwfHx8MA%3D%3D', 'title': 'Kitchen Island', 'desc': 'Functional kitchen island with storage and workspace.', 'price': '$999'},
+    {'img': 'https://plus.unsplash.com/premium_photo-1683141392308-aaa39d916686?q=80&w=880&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D', 'title': 'TV Stand', 'desc': 'Wooden TV stand with storage shelves.', 'price': '$350'},
+    {'img': 'https://plus.unsplash.com/premium_photo-1671656349007-0c41dab52c96?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8b2ZmaWNlJTIwY2hhaXJ8ZW58MHx8MHx8fDA%3D', 'title': 'Office Chair', 'desc': 'Ergonomic swivel chair with lumbar support.', 'price': '$199'},
+    {'img': 'https://images.unsplash.com/photo-1536965764833-5971e0abed7c?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Ym9vayUyMHNoZWxmJTIwbGFkZGVyfGVufDB8fDB8fHww', 'title': 'Bookshelf Ladder', 'desc': 'Rustic ladder-style bookshelf.', 'price': '$179'},
+    {'img': 'https://plus.unsplash.com/premium_photo-1664202526744-516d0dd22932?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8c2hvZSUyMGNhYmluZXR8ZW58MHx8MHx8fDA%3D', 'title': 'Shoe Cabinet', 'desc': 'Compact shoe cabinet with multiple shelves.', 'price': '$129'},
+    {'img': 'https://media.istockphoto.com/id/1329937916/photo/scandinavian-domestic-dining-room-interior.webp?a=1&b=1&s=612x612&w=0&k=20&c=pgPp8y_7c4VfW7QPSUOKSbH0xuySskbEC2nZf7TdzSc=', 'title': 'Dining Chairs', 'desc': 'Set of 4 wooden dining chairs.', 'price': '$349'},
+    {'img': 'https://images.unsplash.com/photo-1673939859210-23d8444237ff?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8Zmxvb3IlMjBsYW1wfGVufDB8fDB8fHww', 'title': 'Floor Lamp', 'desc': 'Elegant floor lamp with soft lighting.', 'price': '$99'},
+    {'img': 'https://images.unsplash.com/photo-1736842320241-fdb787c5d261?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8c3RvcmFnZSUyMGNhYmluZXR8ZW58MHx8MHx8fDA%3D', 'title': 'Storage Cabinet', 'desc': 'Spacious cabinet for multipurpose storage.', 'price': '$399'},
+    {'img': 'https://media.istockphoto.com/id/185290874/photo/gold-picture-frame.webp?a=1&b=1&s=612x612&w=0&k=20&c=yQ-qV5e40DFweJDDSdwZlxjKBT4hne0fjQy132dZvKQ=', 'title': 'Mirror Frame', 'desc': 'Large decorative mirror with wooden frame.', 'price': '$220'},
+    {'img': 'https://media.istockphoto.com/id/155429759/photo/wooden-sunbead-on-white-background.webp?a=1&b=1&s=612x612&w=0&k=20&c=_OtppDTWVYCj-tq0zzvZYVYWiUtcj7fvgp9FcXzS794=', 'title': 'Outdoor Chair', 'desc': 'Weather-resistant chair for patios and gardens.', 'price': '$149'}
+  ] %}
+
+  {% for product in products %}
+  <div class="product-card">
+    <img src="{{ product.img }}" alt="{{ product.title }}">
+    <h3>{{ product.title }}</h3>
+    <p>{{ product.desc }}</p>
+    <span class="price">{{ product.price }}</span>
+  </div>
+  {% endfor %}
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <p>&copy; 2025 Cartlify. All rights reserved.</p>
+</footer>
+{% endblock %}

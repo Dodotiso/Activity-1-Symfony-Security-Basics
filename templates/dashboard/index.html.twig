@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}User Dashboard{% endblock %}
+
+{% block body %}
+ <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">
+      <h2>Seller</h2>
+    </div>
+    <nav>
+      <ul>
+        <li class="active">Dashboard</li>
+        <li>Orders</li>
+        <li>Products</li>
+        <li>Analytics</li>
+        <li>Customers</li>
+        <li>Profile</li>
+        <li>Settings</li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main class="main-content">
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="search-box">
+        <input type="text" placeholder="Search...">
+      </div>
+      <div class="user-info">
+        <span></span>
+        <!-- <img src=""> -->
+      </div>
+    </header>
+
+    <section class="cards">
+      <div class="card">
+        <h3>Total Sales</h3>
+        <p></p>
+      </div>
+      <div class="card">
+        <h3>Avg. Order Value</h3>
+        <p></p>
+      </div>
+      <div class="card">
+        <h3>Online Sessions</h3>
+        <p></p>
+      </div>
+      <div class="card">
+        <h3>Conversion Rate</h3>
+        <p></p>
+      </div>
+    </section>
+
+    <section class="products">
+      <h2>Selling Products</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Product Name</th>
+            <th>Price</th>
+            <th>Sold</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td><span class="status in-stock"></span></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td><span class="status in-stock"></span></td>
+          </tr>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td><span class="status in-stock"></span></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+{% endblock %}
