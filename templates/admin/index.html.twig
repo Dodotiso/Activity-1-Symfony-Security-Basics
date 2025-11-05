@@ -1,0 +1,202 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cartlify Orders Dashboard{% endblock %}
+
+{% block stylesheets %}
+<style>
+/* --- Layout Reset --- */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background-color: #f6f8fb;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100%;
+    background-color: #1f2a44;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 30px;
+    z-index: 1000;
+}
+.sidebar .logo-img {
+    width: 140px;
+    margin-bottom: 30px;
+}
+.sidebar a {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    border-radius: 8px;
+    margin-bottom: 5px;
+    transition: background 0.3s;
+}
+.sidebar a:hover {
+    background-color: #273556;
+}
+.sidebar a .material-icons {
+    font-size: 20px;
+}
+
+/* --- Header --- */
+.header {
+    margin-left: 220px;
+    padding: 20px 30px;
+    background-color: #f6f8fb;
+    border-bottom: 1px solid #ddd;
+}
+.header h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* --- Main content --- */
+.main-content {
+    margin-left: 220px; /* important to avoid overlapping the sidebar */
+    padding: 20px 30px;
+}
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+/* --- Dashboard Cards --- */
+.card {
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+}
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+}
+.card h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #555;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.card p {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #333;
+}
+.card-icon {
+    font-size: 32px;
+    color: #555;
+}
+
+.sidebar .logo-img {
+    width: 140px;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+}
+
+/* When sidebar collapses */
+@media screen and (max-width: 768px) {
+    .sidebar .logo-img {
+        width: 40px;
+        margin-bottom: 20px;
+    }
+}
+
+/* --- Progress bar inside card --- */
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background-color: #eee;
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+.progress-bar-inner {
+    height: 100%;
+    border-radius: 6px;
+}
+
+
+/* --- Responsive --- */
+@media screen and (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        padding-top: 15px;
+    }
+    .sidebar a span {
+        display: none;
+    }
+    .header, .main-content {
+        margin-left: 60px;
+        padding: 15px;
+    }
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="sidebar">
+    <h2>Admin<h2>
+    <a href="{{ path('admin_dashboard') }}"><span class="material-icons">inventory_2</span><span>Defect Reports</span></a>
+    <a href="{{ path('admin_sellers') }}"><span class="material-icons">shopping_basket</span><span>Manage Seller</span></a>
+    <a href="{{ path('admin_analytics') }}"><span class="material-icons">warehouse</span><span>Analytics</span></a>
+    <a href="{{ path('app_logout') }}"><span class="material-icons">logout</span><span>Logout</span></a>
+</div>
+
+<div class="header">
+    <h1>Defect Reports</h1>
+</div>
+
+<div class="main-content">
+    <div class="card-container">
+        <div class="card" style="border-left: 4px solid #007bff;">
+            <span class="material-icons card-icon">fact_check</span>
+            <h3>Tracked Today</h3>
+            <p>0</p>
+            <div class="progress-bar"><div class="progress-bar-inner" style="width: 0%; background-color:#007bff;"></div></div>
+        </div>
+
+       <div class="card" style="border-left: 4px solid #28a745;">
+            <span class="material-icons card-icon">report_problem</span>
+            <h3>Defect Items</h3>
+            <p>0</p>
+            <div class="progress-bar"><div class="progress-bar-inner" style="width: 0%; background-color:#28a745;"></div></div>
+        </div>
+
+        <div class="card" style="border-left: 4px solid #ffc107;">
+            <span class="material-icons card-icon">assignment</span>
+            <h3>Item Reports</h3>
+            <p>0</p>
+            <div class="progress-bar"><div class="progress-bar-inner" style="width: 0%; background-color:#ffc107;"></div></div>
+        </div>
+
+        <div class="card" style="border-left: 4px solid #17a2b8;">
+            <span class="material-icons card-icon">pending_actions</span>
+            <h3>Pending</h3>
+            <p>0</p>
+            <div class="progress-bar"><div class="progress-bar-inner" style="width: 0%; background-color:#17a2b8;"></div></div>
+        </div>
+    </div>
+</div>
+{% endblock %}

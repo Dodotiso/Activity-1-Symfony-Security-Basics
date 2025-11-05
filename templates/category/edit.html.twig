@@ -1,0 +1,68 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Category | Cartlify{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #f5f7fb;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 40px;
+    }
+
+    .form-container {
+        max-width: 600px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        margin: auto;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+        text-align: center;
+        color: #1f2a44;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        background-color: #28a745;
+        color: #fff;
+        padding: 10px 16px;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #218838;
+    }
+
+    a {
+        text-decoration: none;
+        color: #1f2a44;
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .delete-form {
+        margin-top: 15px;
+        text-align: center;
+    }
+</style>
+
+<div class="form-container">
+    <h1>Edit Category</h1>
+
+    {{ include('category/_form.html.twig', {'button_label': 'Update'}) }}
+    <a href="{{ path('app_category_index') }}">← Back to List</a>
+
+    <div class="delete-form">
+        {{ include('category/_delete_form.html.twig') }}
+    </div>
+</div>
+{% endblock %}

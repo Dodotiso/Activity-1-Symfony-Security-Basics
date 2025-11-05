@@ -1,0 +1,258 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cartlify Dashboard{% endblock %}
+
+{% block body %}
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #343a40;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 60px; /* collapsed by default */
+    background-color: #1f2a44;
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+/* When hovering, expand sidebar */
+.sidebar:hover {
+    width: 220px;
+}
+
+.sidebar .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    transition: all 0.3s;
+}
+
+.sidebar .logo img {
+    height: 48px; /* collapsed size */
+    transition: height 0.3s;
+}
+
+/* Expand logo on hover */
+.sidebar:hover .logo img {
+    height: 128px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px 10px; /* default for collapsed */
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: padding 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar a .material-icons {
+    font-size: 24px;
+    margin-right: 0; /* collapsed */
+    transition: margin 0.3s;
+}
+
+.sidebar:hover a {
+    padding: 15px 20px;
+}
+
+.sidebar a span {
+    display: none; /* hide text when collapsed */
+    transition: opacity 0.3s;
+}
+
+/* Show text on hover */
+.sidebar:hover a span {
+    display: inline;
+    margin-left: 25px;
+}
+
+.sidebar a:hover {
+    background-color: #34495e;
+    border-left: 4px solid #E64C3C;
+}
+
+/* Header */
+.header {
+    margin-left: 60px; /* match collapsed sidebar */
+    height: 80px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: margin-left 0.3s;
+}
+
+/* Adjust header when sidebar hovered */
+.sidebar:hover ~ .header {
+    margin-left: 220px;
+}
+
+/* Main content */
+.main-content {
+    margin-left: 60px; /* match collapsed sidebar */
+    padding: 30px;
+    transition: margin-left 0.3s;
+}
+
+/* Adjust main content when sidebar hovered */
+.sidebar:hover ~ .main-content {
+    margin-left: 220px;
+}
+
+/* Dashboard cards */
+.card-container {
+    display: flex;
+    gap: 20px;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    flex: 1;
+    min-width: 200px;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #343a40;
+}
+
+.card p {
+    margin: 5px 0 0;
+    font-size: 14px;
+    color: #6c757d;
+}
+
+/* Table */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+table th {
+    background: #343a40;
+    color: white;
+    padding: 12px;
+    text-align: left;
+}
+
+table td {
+    padding: 12px;
+    border-bottom: 1px solid #ddd;
+}
+
+tr:hover {
+    background: #f1f1f1;
+}
+
+.btn {
+    padding: 6px 12px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-primary { background: #007bff; color: white; }
+.btn-success { background: #28a745; color: white; }
+.btn-warning { background: #ffc107; color: black; }
+.btn-danger  { background: #dc3545; color: white; }
+.btn-info    { background: #17a2b8; color: white; }
+
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar { width: 60px; }
+    .sidebar a span { display: none; }
+    .header { margin-left: 60px; padding: 0 15px; }
+    .main-content { margin-left: 60px; padding: 20px; }
+    .card-container { flex-direction: column; }
+}
+</style>
+
+<div class="sidebar">
+    <img src="{{ asset('images/logocart-02.png') }}" alt="Cartlify Logo" class="logo-img">
+    <a href="{{ path('app_products_index') }}"><span class="material-icons me-2">inventory_2</span> <span>Products</span></a>
+    <a href="{{ path('app_order') }}"><span class="material-icons me-2">shopping_basket</span> <span>Orders</span></a>
+    <a href="{{ path('app_stocks_index') }}"><span class="material-icons me-2">warehouse</span> <span>Stocks</span></a>
+    <a href="{{ path('app_customers') }}"><span class="material-icons me-2">people</span> <span>Customers</span></a>
+    <a href="{{ path('app_payment') }}"><span class="material-icons me-2">payment</span> <span>Payment</span></a>
+    
+</div>
+
+<div class="header">
+    <h1>Manage Customers</h1>
+</div>
+
+<div class="main-content">
+
+    <div class="card-container">
+        <div class="card">
+            <h2>0</h2>
+            <p>Total Customers</p>
+        </div>
+        <div class="card">
+            <h2>0</h2>
+            <p>Active Customers</p>
+        </div>
+        <div class="card">
+            <h2>0</h2>
+            <p>Inactive Customers</p>
+        </div>
+        <div class="card">
+            <h2>0</h2>
+            <p>New Customers Today</p>
+        </div>
+    </div>
+
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Customer ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Total Orders</th>
+                <th>Total Spent</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="8" class="text-center text-muted">No customers found</td>
+            </tr>
+        </tbody>
+    </table>
+
+</div>
+{% endblock %}

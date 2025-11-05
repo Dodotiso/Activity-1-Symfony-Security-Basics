@@ -1,0 +1,58 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Category | Cartlify{% endblock %}
+
+{% block body %}
+<style>
+    body {
+        background-color: #f5f7fb;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 40px;
+    }
+
+    .form-container {
+        max-width: 600px;
+        background: #fff;
+        padding: 30px;
+        border-radius: 16px;
+        margin: auto;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    h1 {
+        text-align: center;
+        color: #1f2a44;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        background-color: #007bff;
+        color: #fff;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: background 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #0056b3;
+    }
+
+    a {
+        text-decoration: none;
+        color: #1f2a44;
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+    }
+</style>
+
+<div class="form-container">
+    <h1>Create New Category</h1>
+    {{ include('category/_form.html.twig') }}
+    <a href="{{ path('app_category_index') }}">← Back to Categories</a>
+</div>
+{% endblock %}

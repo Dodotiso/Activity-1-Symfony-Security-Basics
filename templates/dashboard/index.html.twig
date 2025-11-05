@@ -1,89 +1,210 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}User Dashboard{% endblock %}
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block stylesheets %}
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        background-color: #f6f8fb;
+    }
+
+    /* Sidebar */
+    .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        height: 100%;
+        width: 70px;
+        background: #1f2a44;
+        color: white;
+        padding: 25px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        transition: width 0.3s ease;
+        overflow: hidden;
+        box-shadow: 4px 0 10px rgba(0,0,0,0.15);
+    }
+
+    .sidebar:hover {
+        width: 250px;
+        align-items: flex-start;
+        padding: 25px 20px;
+    }
+
+    /* Logo and title */
+    .logo-section {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 50px;
+        transition: all 0.3s ease;
+    }
+
+    .logo-icon {
+        font-size: 2rem;
+        background: #fff;
+        color: #1f2a44;
+        padding: 10px;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        margin-right: 0;
+        transition: margin 0.3s, transform 0.3s;
+    }
+
+    .sidebar:hover .logo-icon {
+        margin-right: 12px;
+        transform: rotate(-5deg);
+    }
+
+    .logo-text {
+        font-size: 1.2rem;
+        font-weight: 600;
+        white-space: nowrap;
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .sidebar:hover .logo-text {
+        opacity: 1;
+    }
+
+    /* Sidebar links */
+    .sidebar a {
+        color: #b8c4e3;
+        text-decoration: none;
+        font-size: 0.95rem;
+        padding: 12px 14px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        width: 100%;
+        transition: 0.3s;
+    }
+
+    .sidebar a:hover, .sidebar a.active {
+        background-color: #2f426d;
+        color: #fff;
+    }
+
+    .sidebar a::before {
+        content: attr(data-icon);
+        display: inline-block;
+        width: 28px;
+        text-align: center;
+        font-size: 1.2rem;
+        margin-right: 10px;
+    }
+
+    .sidebar a span {
+        opacity: 0;
+        transition: opacity 0.3s;
+    }
+
+    .sidebar:hover a span {
+        opacity: 1;
+    }
+
+    /* Main content */
+    .main {
+        margin-left: 70px;
+        padding: 50px 40px;
+        transition: margin-left 0.3s;
+        min-height: 100vh;
+    }
+
+    .sidebar:hover ~ .main {
+        margin-left: 250px;
+    }
+
+    .main h2 {
+        font-weight: 700;
+        color: #1f2a44;
+        margin-bottom: 35px;
+        font-size: 1.8rem;
+    }
+
+    /* Dashboard Cards */
+    .row {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+        gap: 25px;
+    }
+
+    .card {
+        padding: 25px;
+        border-radius: 15px;
+        color: white;
+        box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+        transition: 0.3s ease;
+        background: linear-gradient(135deg, #6f42c1, #9b6ef3);
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        cursor: pointer;
+        position: relative;
+    }
+
+    .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+    }
+
+    .card h4 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .card p {
+        font-size: 1rem;
+        opacity: 0.9;
+    }
+
+    .purple { background: linear-gradient(135deg, #6f42c1, #9b6ef3); }
+    .orange { background: linear-gradient(135deg, #ff7f50, #ffb347); }
+    .cyan { background: linear-gradient(135deg, #20c997, #0dcaf0); }
+</style>
+{% endblock %}
 
 {% block body %}
- <!-- Sidebar -->
-  <aside class="sidebar">
-    <div class="logo">
-      <h2>Seller</h2>
+<div class="sidebar">
+    <div class="logo-section">
+        <img src="images/logocart-01.png" alt="Cartlify Logo" class="logo-img">
     </div>
-    <nav>
-      <ul>
-        <li class="active">Dashboard</li>
-        <li>Orders</li>
-        <li>Products</li>
-        <li>Analytics</li>
-        <li>Customers</li>
-        <li>Profile</li>
-        <li>Settings</li>
-      </ul>
-    </nav>
-  </aside>
+    <a href="{{ path('admin_sellers') }}" data-icon="📦"><span>Manage Sellers</span></a>
+    <a href="{{ path('admin_defects') }}" data-icon="⚠️"><span>Defect Reports</span></a>
+    <a href="{{ path('admin_analytics') }}" data-icon="📊"><span>Analytics</span></a>
+    <a href="{{ path('app_logout') }}" data-icon="🚪"><span>Logout</span></a>
+</div>
 
-  <main class="main-content">
-    <!-- Topbar -->
-    <header class="topbar">
-      <div class="search-box">
-        <input type="text" placeholder="Search...">
-      </div>
-      <div class="user-info">
-        <span></span>
-        <!-- <img src=""> -->
-      </div>
-    </header>
+<div class="main">
+    <h2>Welcome to the Admin Dashboard</h2>
 
-    <section class="cards">
-      <div class="card">
-        <h3>Total Sales</h3>
-        <p></p>
-      </div>
-      <div class="card">
-        <h3>Avg. Order Value</h3>
-        <p></p>
-      </div>
-      <div class="card">
-        <h3>Online Sessions</h3>
-        <p></p>
-      </div>
-      <div class="card">
-        <h3>Conversion Rate</h3>
-        <p></p>
-      </div>
-    </section>
+    <div class="row">
+        <div class="card purple">
+            <h4>Total Sellers</h4>
+            <p>View and verify all sellers</p>
+        </div>
 
-    <section class="products">
-      <h2>Selling Products</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Product Name</th>
-            <th>Price</th>
-            <th>Sold</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td><span class="status in-stock"></span></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td><span class="status in-stock"></span></td>
-          </tr>
-          <tr>
-            <td></td>
-            <td></td>
-            <td></td>
-            <td><span class="status in-stock"></span></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-  </main>
+        <div class="card orange">
+            <h4>Defect Reports</h4>
+            <p>Monitor and resolve reported issues</p>
+        </div>
+
+        <div class="card cyan">
+            <h4>System Analytics</h4>
+            <p>Track platform performance</p>
+        </div>
+    </div>
+</div>
 {% endblock %}

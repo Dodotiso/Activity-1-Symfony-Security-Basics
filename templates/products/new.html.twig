@@ -1,0 +1,223 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cartlify | New Product{% endblock %}
+
+{% block body %}
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #343a40;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 60px;
+    background-color: #1f2a44;
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+.sidebar:hover {
+    width: 220px;
+}
+
+.sidebar .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.sidebar .logo img {
+    height: 48px;
+    transition: height 0.3s;
+}
+
+.sidebar:hover .logo img {
+    height: 128px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px 10px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: padding 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar a .material-icons {
+    font-size: 24px;
+    margin-right: 0;
+    transition: margin 0.3s;
+}
+
+.sidebar:hover a {
+    padding: 15px 20px;
+}
+
+.sidebar a span {
+    display: none;
+    transition: opacity 0.3s;
+}
+
+.sidebar:hover a span {
+    display: inline;
+    margin-left: 25px;
+}
+
+.sidebar a:hover {
+    background-color: #34495e;
+    border-left: 4px solid #E64C3C;
+}
+
+/* Header */
+.header {
+    margin-left: 60px;
+    height: 80px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: margin-left 0.3s;
+}
+
+.sidebar:hover ~ .header {
+    margin-left: 220px;
+}
+
+/* Main Content */
+.main-content {
+    margin-left: 60px;
+    padding: 30px;
+    transition: margin-left 0.3s;
+}
+
+.sidebar:hover ~ .main-content {
+    margin-left: 220px;
+}
+
+/* Form Container */
+.form-container {
+    background: #fff;
+    max-width: 700px;
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    margin: auto;
+}
+
+h1 {
+    text-align: center;
+    color: #1f2a44;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: #1f2a44;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ced4da;
+    border-radius: 6px;
+    margin-bottom: 18px;
+    font-size: 15px;
+    transition: border 0.3s, box-shadow 0.3s;
+}
+
+input:focus, textarea:focus, select:focus {
+    border-color: #1f2a44;
+    box-shadow: 0 0 0 3px rgba(31, 42, 68, 0.15);
+    outline: none;
+}
+
+button.btn {
+    background-color: #1f2a44;
+    color: #fff;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    width: 100%;
+    transition: background 0.3s;
+}
+
+button.btn:hover {
+    background-color: #273659;
+}
+
+.back-link {
+    display: block;
+    text-align: center;
+    margin-top: 18px;
+    text-decoration: none;
+    color: #1f2a44;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+.back-link:hover {
+    color: #007bff;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+    }
+    .sidebar a span {
+        display: none;
+    }
+    .header, .main-content {
+        margin-left: 60px;
+        padding: 20px;
+    }
+    .form-container {
+        padding: 25px;
+    }
+}
+</style>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <div class="logo">
+        <img src="{{ asset('images/logocart-02.png') }}" alt="Cartlify Logo">
+    </div>
+    <a href="{{ path('app_products_index') }}"><span class="material-icons me-2">inventory_2</span> <span>Products</span></a>
+    <a href="{{ path('app_order') }}"><span class="material-icons me-2">shopping_basket</span> <span>Orders</span></a>
+    <a href="{{ path('app_stocks_index') }}"><span class="material-icons me-2">warehouse</span> <span>Stocks</span></a>
+     <a href="{{ path('app_customers') }}"><span class="material-icons me-2">people</span> <span>Customers</span></a>
+    <a href="{{ path('app_payment') }}"><span class="material-icons me-2">payment</span> <span>Payment</span></a>
+</div>
+
+<!-- Header -->
+<div class="header">
+    <h1>Create New Product</h1>
+</div>
+
+<!-- Main Content -->
+<div class="main-content">
+    <div class="form-container">
+        {{ include('products/_form.html.twig', {'button_label': 'Create Product'}) }}
+        <a href="{{ path('app_products_index') }}" class="back-link">← Back to Products</a>
+    </div>
+</div>
+{% endblock %}

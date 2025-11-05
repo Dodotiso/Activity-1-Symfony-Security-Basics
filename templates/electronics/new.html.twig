@@ -1,0 +1,67 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}New Electronics{% endblock %}
+
+{% block body %}
+<style>
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+h1 {
+    color: #343a40;
+    margin-bottom: 20px;
+}
+.form-container {
+    max-width: 500px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+form div {
+    margin-bottom: 15px;
+}
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+    color: #495057;
+}
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    font-size: 14px;
+}
+button.btn {
+    background: #28a745;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+}
+button.btn:hover {
+    background: #218838;
+}
+.back-link {
+    display: inline-block;
+    margin-top: 10px;
+    text-decoration: none;
+    color: #007bff;
+}
+.back-link:hover {
+    text-decoration: underline;
+}
+</style>
+
+<div class="container mt-4 form-container">
+    <h1>Create New Electronics</h1>
+    {{ include('electronics/_form.html.twig') }}
+    <a href="{{ path('app_electronics_index') }}" class="btn btn-secondary mt-2 back-link">Back to list</a>
+</div>
+{% endblock %}

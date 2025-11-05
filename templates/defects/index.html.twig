@@ -1,0 +1,119 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Defect Reports{% endblock %}
+
+{% block stylesheets %}
+<style>
+body {
+    background-color: #f6f8fb;
+    font-family: 'Poppins', sans-serif;
+}
+.container {
+    margin: 50px auto;
+    max-width: 1100px;
+}
+h2 {
+    text-align: center;
+    font-weight: 600;
+    color: #1f2a44;
+    margin-bottom: 25px;
+}
+.alert {
+    width: 80%;
+    margin: 10px auto;
+}
+.table {
+    width: 100%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.table th {
+    background: #1f2a44;
+    color: white;
+    text-align: center;
+    padding: 14px;
+}
+.table td {
+    text-align: center;
+    padding: 12px;
+    vertical-align: middle;
+}
+.badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    color: white;
+    font-size: 0.9rem;
+}
+.badge-pending {
+    background-color: #ffc107;
+    color: #000;
+}
+.badge-resolved {
+    background-color: #198754;
+}
+.action-btn {
+    text-decoration: none;
+    background-color: #0d6efd;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+}
+.action-btn:hover {
+    background-color: #0b5ed7;
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <h2>⚠️ Defect Reports Management</h2>
+
+    {% for label, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="alert alert-{{ label }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Order ID</th>
+                <th>Buyer</th>
+                <th>Product</th>
+                <th>Issue</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for defect in defects %}
+            <tr>
+                <td>{{ defect.id }}</td>
+                <td>{{ defect.orderId }}</td>
+                <td>{{ defect.buyer }}</td>
+                <td>{{ defect.product }}</td>
+                <td>{{ defect.issue }}</td>
+                <td>
+                    {% if defect.status == 'Pending' %}
+                        <span class="badge badge-pending">Pending</span>
+                    {% else %}
+                        <span class="badge badge-resolved">Resolved</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if defect.status == 'Pending' %}
+                        <a href="{{ path('admin_resolve_defect', {id: defect.id}) }}" class="action-btn">Mark as Resolved</a>
+                    {% else %}
+                        <a href="#" class="action-btn">View Details</a>
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

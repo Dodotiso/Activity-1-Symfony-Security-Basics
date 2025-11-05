@@ -1,0 +1,198 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}System Analytics{% endblock %}
+
+{% block stylesheets %}
+<style>
+body {
+    background-color: #f6f8fb;
+    font-family: 'Poppins', sans-serif;
+}
+
+.sidebar .logo-img {
+    width: 140px;
+    transition: all 0.3s ease;
+    margin-bottom: 30px;
+}
+
+/* When sidebar collapses */
+@media screen and (max-width: 768px) {
+    .sidebar .logo-img {
+        width: 40px;
+        margin-bottom: 20px;
+    }
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 70px;
+    background: #1f2a44;
+    color: white;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: width 0.3s ease;
+    overflow: hidden;
+    box-shadow: 4px 0 10px rgba(0,0,0,0.15);
+    z-index: 100;
+}
+.sidebar:hover {
+    width: 250px;
+    align-items: flex-start;
+    padding: 20px 20px;
+}
+
+/* Logo */
+.logo-section {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 50px;
+    width: 100%;
+}
+.logo-img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+/* Sidebar links */
+.sidebar a {
+    color: #b8c4e3;
+    text-decoration: none;
+    font-size: 0.95rem;
+    padding: 12px 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    width: 100%;
+    transition: 0.3s;
+}
+.sidebar a:hover, .sidebar a.active {
+    background-color: #2f426d;
+    color: #fff;
+}
+.sidebar a::before {
+    content: attr(data-icon);
+    display: inline-block;
+    width: 28px;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-right: 10px;
+}
+.sidebar a span {
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+.sidebar:hover a span {
+    opacity: 1;
+}
+
+/* Container */
+.container {
+    margin-left: 70px;
+    padding: 50px 40px;
+}
+.sidebar:hover ~ .container {
+    margin-left: 250px;
+}
+
+/* Stats Cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+}
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    text-align: center;
+}
+.card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 8px;
+    color: #1f2a44;
+}
+.card p {
+    font-size: 1.2rem;
+    color: #555;
+}
+
+/* Chart */
+.chart-container {
+    margin-top: 40px;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+canvas {
+    width: 100%;
+    height: 300px;
+}
+</style>
+{% endblock %}
+
+{% block body %}
+<div class="sidebar">
+  
+   <h2>Admin<h2>
+    <a href="{{ path('admin_dashboard') }}"><span class="material-icons">inventory_2</span><span>Defect Reports</span></a>
+    <a href="{{ path('admin_sellers') }}"><span class="material-icons">shopping_basket</span><span>Manage Seller</span></a>
+    <a href="{{ path('admin_analytics') }}"><span class="material-icons">warehouse</span><span>Analytics</span></a>
+    <a href="{{ path('app_logout') }}"><span class="material-icons">logout</span><span>Logout</span></a>
+
+</div>
+
+<div class="container">
+    <h2 class="text-center mb-4">📊 System Analytics Overview</h2>
+
+    <div class="stats-grid">
+        <div class="card">
+            <h3>Total Users</h3>
+            <p>{{ stats.totalUsers }}</p>
+        </div>
+        <div class="card">
+            <h3>Verified Sellers</h3>
+            <p>{{ stats.verifiedSellers }}</p>
+        </div>
+        <div class="card">
+            <h3>Total Defects</h3>
+            <p>{{ stats.defectReports }}</p>
+        </div>
+        <div class="card">
+            <h3>Resolved Defects</h3>
+            <p>{{ stats.resolvedDefects }}</p>
+        </div>
+    </div>
+
+    <div class="chart-container mt-4">
+        <h4 class="text-center mb-3">Defect Report Summary</h4>
+        <canvas id="defectChart"></canvas>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('defectChart');
+new Chart(ctx, {
+    type: 'doughnut',
+    data: {
+        labels: ['Resolved', 'Pending'],
+        datasets: [{
+            data: [{{ stats.resolvedDefects }}, {{ stats.defectReports - stats.resolvedDefects }}],
+            backgroundColor: ['#198754', '#ffc107']
+        }]
+    },
+    options: { plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endblock %}

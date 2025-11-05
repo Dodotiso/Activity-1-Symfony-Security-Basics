@@ -1,0 +1,209 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Product Details{% endblock %}
+
+{% block body %}
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f9;
+    color: #343a40;
+}
+
+/* Sidebar */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 60px;
+    background-color: #1f2a44;
+    padding-top: 30px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: width 0.3s;
+}
+
+.sidebar:hover {
+    width: 220px;
+}
+
+.sidebar .logo {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+    transition: all 0.3s;
+}
+
+.sidebar .logo img {
+    height: 48px;
+    transition: height 0.3s;
+}
+
+.sidebar:hover .logo img {
+    height: 128px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px 10px;
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    transition: padding 0.3s;
+    border-left: 4px solid transparent;
+}
+
+.sidebar a .material-icons {
+    font-size: 24px;
+    margin-right: 0;
+    transition: margin 0.3s;
+}
+
+.sidebar:hover a {
+    padding: 15px 20px;
+}
+
+.sidebar a span {
+    display: none;
+    transition: opacity 0.3s;
+}
+
+.sidebar:hover a span {
+    display: inline;
+    margin-left: 25px;
+}
+
+.sidebar a:hover {
+    background-color: #34495e;
+    border-left: 4px solid #E64C3C;
+}
+
+/* Header */
+.header {
+    margin-left: 60px;
+    height: 80px;
+    background-color: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 30px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    transition: margin-left 0.3s;
+}
+
+.sidebar:hover ~ .header {
+    margin-left: 220px;
+}
+
+/* Main content */
+.main-content {
+    margin-left: 60px;
+    padding: 30px;
+    transition: margin-left 0.3s;
+}
+
+.sidebar:hover ~ .main-content {
+    margin-left: 220px;
+}
+
+/* Product Details */
+.product-details {
+    background: #fff;
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.product-details .image-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.product-details img {
+    width: 250px;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.product-details h2 {
+    margin-bottom: 10px;
+    color: #1f2a44;
+}
+
+.product-details p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.product-details .price {
+    font-size: 20px;
+    color: #E64C3C;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.btn {
+    padding: 8px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    color: white;
+    margin: 5px;
+    display: inline-block;
+}
+
+.btn-primary { background-color: #007bff; }
+.btn-warning { background-color: #ffc107; color: #000; }
+.btn-danger  { background-color: #dc3545; }
+.btn:hover { opacity: 0.9; }
+</style>
+
+<div class="sidebar">
+    <div class="logo">
+        <img src="{{ asset('images/logocart-02.png') }}" alt="Cartlify Logo">
+    </div>
+    <a href="{{ path('app_products_index') }}"><span class="material-icons">inventory_2</span><span>Products</span></a>
+    <a href="{{ path('app_order') }}"><span class="material-icons">shopping_basket</span><span>Orders</span></a>
+    <a href="{{ path('app_stocks_index') }}"><span class="material-icons">warehouse</span><span>Stocks</span></a>
+    <a href="{{ path('app_customers') }}"><span class="material-icons">people</span><span>Customers</span></a>
+    <a href="{{ path('app_payment') }}"><span class="material-icons">payment</span><span>Payment</span></a>
+</div>
+
+<div class="header">
+    <h1>Product Details</h1>
+</div>
+
+<div class="main-content">
+    <div class="product-details">
+        <div class="image-container">
+            {% if product.image %}
+                <img src="{{ product.image }}" alt="{{ product.name }}">
+            {% else %}
+                <img src="{{ asset('images/no-image.png') }}" alt="No Image">
+            {% endif %}
+        </div>
+
+        <h2>{{ product.name }}</h2>
+        <p>{{ product.description }}</p>
+        <p class="price">${{ product.price|number_format(2, '.', ',') }}</p>
+        <p><strong>Category:</strong> {{ product.category ? product.category.name : 'No Category' }}</p>
+        <p><strong>ID:</strong> {{ product.id }}</p>
+
+        <div>
+            <a href="{{ path('app_products_index') }}" class="btn btn-primary">Back to List</a>
+            <a href="{{ path('app_products_edit', {'id': product.id}) }}" class="btn btn-warning">Edit</a>
+            {{ include('products/_delete_form.html.twig') }}
+        </div>
+    </div>
+</div>
+{% endblock %}

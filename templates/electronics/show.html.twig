@@ -1,0 +1,148 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Electronics Details{% endblock %}
+
+{% block body %}
+<style>
+body {
+    background: #fdfdfd;
+    color: #2C3E50;
+    font-family: "Segoe UI", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+}
+
+.product-card {
+    display: flex;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    max-width: 700px;
+    width: 100%;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.product-card img {
+    width: 40%;
+    object-fit: cover;
+}
+
+.product-details {
+    padding: 20px 25px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: 60%;
+}
+
+.product-details h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    color: #E64C3C;
+}
+
+.product-details p.description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.product-details span {
+    font-size: 16px;
+    color: #888;
+    margin-bottom: 8px;
+}
+
+.product-details span.price {
+    font-size: 20px;
+    font-weight: bold;
+    color: #E64C3C;
+    margin-bottom: 15px;
+}
+
+.product-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.product-actions a, .product-actions button {
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.product-actions a.btn-secondary {
+    background: #ccc;
+    color: #2C3E50;
+}
+
+.product-actions a.btn-secondary:hover {
+    background: #b3b3b3;
+}
+
+.product-actions a.btn-warning {
+    background: #f4b400;
+    color: #fff;
+}
+
+.product-actions a.btn-warning:hover {
+    background: #f0a500;
+}
+
+.product-actions button.btn-delete {
+    background: #E64C3C;
+    color: #fff;
+    border: none;
+}
+
+.product-actions button.btn-delete:hover {
+    background: #c0392b;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .product-card {
+        flex-direction: column;
+    }
+    .product-card img, .product-details {
+        width: 100%;
+    }
+    .product-details {
+        padding: 15px 20px;
+    }
+}
+</style>
+
+<div class="container">
+    <div class="product-card">
+        <img src="{{ electronic.image }}" alt="{{ electronic.name }}">
+        <div class="product-details">
+            <span>ID: {{ electronic.id }}</span>
+            <h2>{{ electronic.name }}</h2>
+            <p class="description">{{ electronic.description }}</p>
+            <span class="price">${{ electronic.price|number_format(2, '.', ',') }}</span>
+            <div class="product-actions">
+                <a href="{{ path('app_electronics_index') }}" class="btn-secondary">Back to list</a>
+                <a href="{{ path('app_electronics_edit', {'id': electronic.id}) }}" class="btn-warning">Edit</a>
+                {{ include('electronics/_delete_form.html.twig') }}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
